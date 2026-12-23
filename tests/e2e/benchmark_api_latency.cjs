@@ -2,12 +2,16 @@ const https = require('https');
 const http = require('http');
 const { performance } = require('perf_hooks');
 
-const SUPABASE_URL = 'https://eecfteeivqwkgzeezcfm.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_8WC_in4KQdELt8WD2npIhQ_Kw3WCu9A';
+const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://eecfteeivqwkgzeezcfm.supabase.co';
+const SUPABASE_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || '';
 const VERCEL_URL = 'https://chinaapp.vercel.app';
 const CDN_URL = 'https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/%E6%88%91.json';
 
-const BENCH_SYNC_CODE = 'HF-BNCH-9999';
+const BENCH_SYNC_CODE = process.env.BENCH_SYNC_CODE || 'HF-BNCH-9999';
+if (!SUPABASE_KEY) {
+  console.error('Missing VITE_SUPABASE_PUBLISHABLE_KEY env var.');
+  process.exit(1);
+}
 
 function makeRequest(urlStr, options = {}, body = null) {
   return new Promise((resolve) => {
@@ -197,11 +201,11 @@ async function main() {
   results.push(
     await benchmarkEndpoint(
       'Supabase GET Profile (Zero-auth Sync)',
-      `${SUPABASE_URL}/rest/v1/hanzi_profiles?select=*&sync_code=eq.HF-YRQ9-L8D4&limit=1`,
+      `${SUPABASE_URL}/rest/v1/hanzi_profiles?select=*&sync_code=eq.${encodeURIComponent(BENCH_SYNC_CODE)}&limit=1`,
       {
         headers: {
           apikey: SUPABASE_KEY,
-          'x-sync-code': 'HF-YRQ9-L8D4',
+          'x-sync-code': BENCH_SYNC_CODE,
         },
       },
       null,
