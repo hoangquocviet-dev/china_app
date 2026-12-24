@@ -29,7 +29,7 @@
 ## Cài đặt & Chạy thử nghiệm
 
 ```bash
-cd C:\gehihi\projects\hanziflow-pwa
+cd china_app
 npm install
 npm run dev
 ```
