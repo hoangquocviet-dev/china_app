@@ -11,7 +11,7 @@
 
 2. **Luyện viết chữ Hán thuận bút (Hanzi Writer Engine):**
    - Lưới kẻ chuẩn Ô Mễ (`米`) hoặc Ô Điền (`田`).
-   - 3 Chế độ: Thị phạm (Animate) $\rightarrow$ Đồ nét (Guide) $\rightarrow$ Tự viết chấm điểm (Quiz).
+   - 3 Chế độ: Thị phạm (Animate) → Đồ nét (Guide) → Tự viết chấm điểm (Quiz).
    - Chặn hiện tượng giật cuộn trang (`touch-action: none;`) khi viết tay trên điện thoại.
 
 3. **Ghép câu theo cấu trúc ngữ pháp (Assembly Engine):**
@@ -19,7 +19,7 @@
    - Giao diện Dual-board: khay chọn và khung sắp xếp hỗ trợ thao tác 1-chạm hoàn tác.
 
 4. **Luyện dịch song ngữ 2 chiều (Translation Trainer):**
-   - Dịch Trung $\rightarrow$ Việt và Việt $\rightarrow$ Trung.
+   - Dịch Trung → Việt và Việt → Trung.
    - Hỗ trợ chế độ Word-bank (không cần bàn phím Pinyin) và Gõ văn bản tự do (Fuzzy match).
 
 5. **Âm thanh 2 tầng:**
