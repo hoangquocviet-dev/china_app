@@ -2,7 +2,7 @@ const puppeteer = require('puppeteer-core');
 const path = require('path');
 
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const ARTIFACT_DIR = 'C:\\Users\\Admin\\.gemini\\antigravity\\brain\\8b1ba9a7-0900-4573-8a79-30d47902b911';
+const ARTIFACT_DIR = require('path').join(__dirname, 'artifacts');
 
 async function runTest(targetUrl) {
   console.log(`=== RUNNING SMART SEARCH & PROGRESS TEST ON ${targetUrl} ===\n`);

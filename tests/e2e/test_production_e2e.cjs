@@ -187,7 +187,7 @@ async function runLiveAudit() {
   console.log(`   Filtered word cards count: ${filteredCount}`);
 
   // COPY SCREENSHOTS TO ARTIFACT DIR
-  const artifactDir = 'C:\\Users\\Admin\\.gemini\\antigravity\\brain\\8b1ba9a7-0900-4573-8a79-30d47902b911';
+  const artifactDir = require('path').join(__dirname, 'artifacts');
   const shots = fs.readdirSync(SCREENSHOT_DIR).filter(f => f.endsWith('.png'));
   for (const s of shots) {
     fs.copyFileSync(path.join(SCREENSHOT_DIR, s), path.join(artifactDir, s));

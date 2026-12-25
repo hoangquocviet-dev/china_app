@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const ARTIFACT_DIR = 'C:\\Users\\Admin\\.gemini\\antigravity\\brain\\8b1ba9a7-0900-4573-8a79-30d47902b911';
+const ARTIFACT_DIR = require('path').join(__dirname, 'artifacts');
 const PORT = 4192;
 const BASE_URL = `http://localhost:${PORT}`;
 

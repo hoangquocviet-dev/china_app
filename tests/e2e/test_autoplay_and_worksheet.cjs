@@ -7,7 +7,7 @@ const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
 const PORT = 4195;
 const BASE_URL = `http://localhost:${PORT}`;
 const distDir = path.resolve(__dirname, 'dist');
-const artifactsDir = 'C:\\Users\\Admin\\.gemini\\antigravity\\brain\\8b1ba9a7-0900-4573-8a79-30d47902b911';
+const artifactsDir = require('path').join(__dirname, 'artifacts');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
